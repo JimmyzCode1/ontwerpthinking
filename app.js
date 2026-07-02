@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DESIGN THINKING LAB - DYNAMIC SCRIPT
-   Core Playground Logic, Interactive Stage Challenges, & Particle Engine
+   INTERIOR DESIGN LAB - DYNAMIC SCRIPT
+   Core Playground Logic, Spatial Challenges, & Connection Particle Engine
    ========================================================================== */
 
 // --- PARTICLE BACKGROUND ENGINE ---
@@ -10,7 +10,7 @@ class ParticleEngine {
         if (!this.canvas) return;
         this.ctx = this.canvas.getContext('2d');
         this.particles = [];
-        this.maxParticles = 55;
+        this.maxParticles = 50;
         this.resize();
         
         window.addEventListener('resize', () => this.resize());
@@ -30,10 +30,10 @@ class ParticleEngine {
                 x: Math.random() * this.canvas.width,
                 y: Math.random() * this.canvas.height,
                 radius: Math.random() * 2.5 + 0.5,
-                vx: (Math.random() - 0.5) * 0.4,
-                vy: (Math.random() - 0.5) * 0.4,
-                alpha: Math.random() * 0.5 + 0.15,
-                color: Math.random() > 0.5 ? '#a259ff' : '#00f2fe'
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                alpha: Math.random() * 0.4 + 0.15,
+                color: Math.random() > 0.5 ? '#dfb86c' : '#81b29a' // Brass & Sage
             });
         }
     }
@@ -45,34 +45,30 @@ class ParticleEngine {
         for (let i = 0; i < this.particles.length; i++) {
             const p1 = this.particles[i];
             
-            // Move particles
             p1.x += p1.vx;
             p1.y += p1.vy;
             
-            // Boundary checks
             if (p1.x < 0 || p1.x > this.canvas.width) p1.vx *= -1;
             if (p1.y < 0 || p1.y > this.canvas.height) p1.vy *= -1;
             
-            // Draw particle
             this.ctx.beginPath();
             this.ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
             this.ctx.fillStyle = p1.color;
             this.ctx.globalAlpha = p1.alpha;
             this.ctx.fill();
             
-            // Find neighbors
             for (let j = i + 1; j < this.particles.length; j++) {
                 const p2 = this.particles[j];
                 const dx = p1.x - p2.x;
                 const dy = p1.y - p2.y;
                 const dist = Math.sqrt(dx * dx + dy * dy);
                 
-                if (dist < 120) {
+                if (dist < 130) {
                     this.ctx.beginPath();
                     this.ctx.moveTo(p1.x, p1.y);
                     this.ctx.lineTo(p2.x, p2.y);
-                    this.ctx.strokeStyle = '#a259ff';
-                    this.ctx.globalAlpha = (1 - dist / 120) * 0.1;
+                    this.ctx.strokeStyle = '#dfb86c';
+                    this.ctx.globalAlpha = (1 - dist / 130) * 0.08;
                     this.ctx.stroke();
                 }
             }
@@ -99,9 +95,9 @@ function triggerConfetti() {
     canvas.height = window.innerHeight;
     
     let pieces = [];
-    const colors = ['#a259ff', '#00f2fe', '#ff5e62', '#00e676', '#ffd740'];
+    const colors = ['#dfb86c', '#81b29a', '#e07a5f', '#f4a261', '#f4f1de'];
     
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 90; i++) {
         pieces.push({
             x: Math.random() * canvas.width,
             y: Math.random() * -canvas.height,
@@ -146,177 +142,176 @@ function triggerConfetti() {
     run();
 }
 
-
-// --- DESIGN THINKING CHALLENGES DATA ---
+// --- DYNAMIC INTERIOR CHALLENGE DATA ---
 const challengesData = {
-    'cat-spaceship': {
-        title: 'Spaceship Cockpit for Cats',
+    'studio-apartment': {
+        title: 'Micro-Studio Apartment Layout',
         empathize: {
             quotes: [
-                { id: 'q1', text: '"I need a big window to watch space birds!"', quadrant: 'says' },
-                { id: 'q2', text: '*Tries to scrape claws on controls, ignoring the touchscreens*', quadrant: 'does' },
-                { id: 'q3', text: '"If I can\'t sleep for 18 hours, I will make pilot errors."', quadrant: 'thinks' },
-                { id: 'q4', text: 'Feels terrified and runs under the pilot seat when alarms blare like vacuums.', quadrant: 'feels' }
+                { id: 'q1', text: '"My bed takes up the entire flat and I have no space to host dinner parties."', quadrant: 'says' },
+                { id: 'q2', text: 'Piles sheets on the bed and pushes pillows against the wall to mimic a sofa.', quadrant: 'does' },
+                { id: 'q3', text: '"I wish my structural walls could move or slide to hide my kitchen mess."', quadrant: 'thinks' },
+                { id: 'q4', text: 'Feels highly claustrophobic and stressed walking in through the front door.', quadrant: 'feels' }
             ]
         },
         define: {
             blocks: [
-                { type: 'user', text: 'Feline Astronauts' },
-                { type: 'need', text: 'intuitive claw-friendly controls' },
-                { type: 'insight', text: 'they panic when alarms sound like vacuum cleaners' },
+                { type: 'user', text: 'Studio Apartment Renters' },
+                { type: 'need', text: 'transformable wall-mounted beds and modular dividers' },
+                { type: 'insight', text: 'they feel isolated because they are embarrassed to invite guests over' },
                 // Decoys
-                { type: 'user', text: 'Stray Puppies' },
-                { type: 'need', text: 'highly complex mechanical switches' },
-                { type: 'insight', text: 'they love taking long baths' }
+                { type: 'user', text: 'Offshore Office Workers' },
+                { type: 'need', text: 'rigid floor-to-ceiling concrete columns' },
+                { type: 'insight', text: 'they want to display large heavy machinery' }
             ],
             correct: {
-                user: 'Feline Astronauts',
-                need: 'intuitive claw-friendly controls',
-                insight: 'they panic when alarms sound like vacuum cleaners'
+                user: 'Studio Apartment Renters',
+                need: 'transformable wall-mounted beds and modular dividers',
+                insight: 'they feel isolated because they are embarrassed to invite guests over'
             }
         },
         ideate: {
             ideas: [
-                { text: 'Scratching-post warp drive lever', valid: true },
-                { text: 'Calming catnip diffuser vent', valid: true },
-                { text: 'Heated fleece captain\'s hammock', valid: true },
-                { text: 'Laser pointer autopilot chase console', valid: true },
-                { text: 'Loud, screeching emergency sirens', valid: false },
-                { text: 'Touchscreen with tiny sub-pixel buttons', valid: false },
-                { text: 'Cold stainless steel floor grates', valid: false },
-                { text: 'Automatic water spray bottle reminder', valid: false }
+                { text: 'Murphy bed that flips up into a dining table board', valid: true },
+                { text: 'Soundproof sliding double-sided bookshelf wall', valid: true },
+                { text: 'Modular velvet ottoman pods with inside storage', valid: true },
+                { text: 'Folding pegboard furniture brackets for walls', valid: true },
+                { text: 'Heavy, fixed center columns made of raw concrete', valid: false },
+                { type: 'Fixed massive oak dining table for 12 seats', valid: false },
+                { text: 'Exposed open steel racks without covers', valid: false },
+                { text: 'Built-in garden sprinkler on the floor center', valid: false }
             ]
         },
         prototype: {
             parts: [
-                { name: 'Scratch Thruster', icon: '🪵' },
-                { name: 'Laser Pilot', icon: '🔴' },
-                { name: 'Catnip Diffuser', icon: '🍃' },
-                { name: 'Heated Hammock', icon: '🛏️' },
-                { name: 'Yarn Steering', icon: '🧶' },
-                { name: 'Claw Screen', icon: '🖥️' }
+                { name: 'Murphy Table-Bed', icon: '🛌' },
+                { name: 'Sliding Book Divider', icon: '📚' },
+                { name: 'Storage Ottoman', icon: '📦' },
+                { name: 'Pegboard Utility Wall', icon: '🔨' },
+                { name: 'Ceiling Projector', icon: '📹' },
+                { name: 'Nesting Stools', icon: '🪑' }
             ]
         },
         test: {
             personas: [
-                { name: 'Commander Whiskers', desc: 'Siberian Pilot', avatar: '🐱', rating: 9, speech: 'The scratching post lever is perfect! The heated seat made me fall asleep though. 9/10' },
-                { name: 'Luna', desc: 'Anxious Science Officer', avatar: '😿', rating: 9.5, speech: 'No vacuum sounds! I feel so safe with the catnip diffuser running. 9.5/10' },
-                { name: 'Prof. Paws', desc: 'Tech Lead', avatar: '😾', rating: 9, speech: 'Claw-proof screens hold up great against my scratch testing! 9/10' },
-                { name: 'Ziggy', desc: 'Hyperactive Intern', avatar: '😸', rating: 8.5, speech: 'Chased the laser guidance cursor instead of flying, but loved it! 8.5/10' }
+                { name: 'Cozy Clara', desc: 'Studio Tenant', avatar: '👩', rating: 9.5, speech: 'The Murphy table-bed is absolute genius. I can host 6 friends for dinner now! 9.5/10' },
+                { name: 'Minimalist Max', desc: 'Local Architect', avatar: '👨‍🎨', rating: 9, speech: 'Strong spatial economics. The sliding bookshelf partition creates clear zone boundaries. 9/10' },
+                { name: 'Student Sarah', desc: 'First-time Renter', avatar: '👩‍🎓', rating: 9, speech: 'The ottoman seats with built-in blanket storage solved my closet overflow. 9/10' },
+                { name: 'Landlord Larry', desc: 'Building Owner', avatar: '👨', rating: 8.5, speech: 'No structural drilling required for the bookshelves. Keeps the flat intact. 8.5/10' }
             ]
         }
     },
-    'lazy-toothbrush': {
-        title: 'Toothbrush for Sleepy Teens',
+    'morphing-desk': {
+        title: 'WFH Ergonomic Morphing Desk',
         empathize: {
             quotes: [
-                { id: 'q1', text: '"Tooth brushing is so boring. I fall asleep standing at the sink."', quadrant: 'says' },
-                { id: 'q2', text: 'Closes eyes, moves hand back and forth 3 times, then stops.', quadrant: 'does' },
-                { id: 'q3', text: '"I wish I could scroll TikTok while doing this hygiene stuff."', quadrant: 'thinks' },
-                { id: 'q4', text: 'Feels completely exhausted by the effort of moving their arm in the morning.', quadrant: 'feels' }
+                { id: 'q1', text: '"My lower back aches after sitting for 8 hours, but standing all day hurts my feet."', quadrant: 'says' },
+                { id: 'q2', text: 'Stacks heavy dictionaries and shoe boxes under laptop to raise screen height.', quadrant: 'does' },
+                { id: 'q3', text: '"If my wiring is a tangled mess, my head feels cluttered and distracted."', quadrant: 'thinks' },
+                { id: 'q4', text: 'Feels physically stiff and drops in work efficiency by 3 PM.', quadrant: 'feels' }
             ]
         },
         define: {
             blocks: [
-                { type: 'user', text: 'Sleepy Teenagers' },
-                { type: 'need', text: 'gamified hands-free hygiene tools' },
-                { type: 'insight', text: 'they will only do it if they can scroll social media' },
+                { type: 'user', text: 'WFH Professionals' },
+                { type: 'need', text: 'seamless height-adjustable and cable-concealing desks' },
+                { type: 'insight', text: 'they transition between typing, sketching, and video calls constantly' },
                 // Decoys
-                { type: 'user', text: 'Dental Surgeons' },
-                { type: 'need', text: 'super-hard steel bristles' },
-                { type: 'insight', text: 'they wake up at 4 AM to jog' }
+                { type: 'user', text: 'Heavy Machinery Mechanics' },
+                { type: 'need', text: 'welded iron workbenches with oil traps' },
+                { type: 'insight', text: 'they need to stand and sledgehammer raw steel' }
             ],
             correct: {
-                user: 'Sleepy Teenagers',
-                need: 'gamified hands-free hygiene tools',
-                insight: 'they will only do it if they can scroll social media'
+                user: 'WFH Professionals',
+                need: 'seamless height-adjustable and cable-concealing desks',
+                insight: 'they transition between typing, sketching, and video calls constantly'
             }
         },
         ideate: {
             ideas: [
-                { text: '10-Second Mouthguard Brush', valid: true },
-                { text: 'Bluetooth speaker base playing hot tunes', valid: true },
-                { text: 'AR Plaque Slicing game app', valid: true },
-                { text: 'Mirror mount holder for smartphones', valid: true },
-                { text: 'Extra long manual wooden brush handle', valid: false },
-                { text: 'Ice water spray button to shock them awake', valid: false },
-                { text: 'Daily paper tracking wall calendar', valid: false },
-                { text: 'No-flavor bitter toothpaste formula', valid: false }
+                { text: 'Motorized legs with preset height memory slots', valid: true },
+                { text: 'Integrated under-desk power strip cabinet track', valid: true },
+                { text: 'Adjustable angle desktop segment for tablets', valid: true },
+                { text: 'Built-in wireless phone charger desktop inlay', valid: true },
+                { text: 'Rough, untreated coarse concrete table surface', valid: false },
+                { text: 'Fixed 1.2-meter tall steel frame drafting bar', valid: false },
+                { text: 'A glass surface that collects fingerprint grease', valid: false },
+                { text: 'Loud cooling fan drills under work area', valid: false }
             ]
         },
         prototype: {
             parts: [
-                { name: '10s Mouthguard', icon: '👄' },
-                { name: 'AR Plaque App', icon: '👾' },
-                { name: 'Phone Mirror Mount', icon: '📱' },
-                { name: 'Music Vibrator', icon: '🎵' },
-                { name: 'Score Sync Chip', icon: '🏆' },
-                { name: 'Paste Injector', icon: '🧪' }
+                { name: 'Motorized Lift Legs', icon: '⚡' },
+                { name: 'Cable Under-Gutter', icon: '🔌' },
+                { name: 'Tilting Draft Segment', icon: '📐' },
+                { name: 'Qi Desktop Inlay', icon: '🔋' },
+                { name: 'LED Backlight Strip', icon: '💡' },
+                { name: 'Magnetic Tool Cups', icon: '🧲' }
             ]
         },
         test: {
             personas: [
-                { name: 'Lazy Leo', desc: 'Professional Gamer', avatar: '🎮', rating: 9.5, speech: 'Slicing plaque monsters in AR is epic! Brushed for 3 minutes! 9.5/10' },
-                { name: 'Sleepy Sam', desc: 'Late Sleeper', avatar: '💤', rating: 9, speech: 'The 10-second mouthguard is a lifesaver. No arm movement required! 9/10' },
-                { name: 'Influencer Tina', desc: 'Social Media Addict', avatar: '📸', rating: 8, speech: 'The phone mount works perfectly, but I need filter integration. 8/10' },
-                { name: 'Dr. Clean', desc: 'Concerned Dentist', avatar: '👩‍⚕️', rating: 7.5, speech: 'Cleaned reasonably well. The gamification is a great hook for teens. 7.5/10' }
+                { name: 'Designer Dan', desc: 'Digital Illustrator', avatar: '🎨', rating: 9.5, speech: 'The tilting segment is exactly what I needed for sketching on my tablet! 9.5/10' },
+                { name: 'Coder Cody', desc: 'Software Architect', avatar: '💻', rating: 9, speech: 'Clean desk, clean mind. Cable gutter completely hid my dual monitor power bricks! 9/10' },
+                { name: 'Active Alice', desc: 'Fitness Blogger', avatar: '🏃‍♀️', rating: 9.5, speech: 'I change heights 5 times a day now. The motorized presets are so quiet. 9.5/10' },
+                { name: 'Accountant Alan', desc: 'Spreadsheet Operator', avatar: '👨‍💼', rating: 8, speech: 'Felt a bit high-tech at first, but the layout is robust and wireless charging is great. 8/10' }
             ]
         }
     },
-    'alien-lunchbox': {
-        title: 'School Lunchbox for Alien Kids',
+    'cat-shelving': {
+        title: 'Co-Living Cat Shelving Unit',
         empathize: {
             quotes: [
-                { id: 'q1', text: '"My hot magma-soup cools down when it touches cold slime."', quadrant: 'says' },
-                { id: 'q2', text: 'Shakes container violently to stun active squirmy foods.', quadrant: 'does' },
-                { id: 'q3', text: '"I wish my toxic desert didn\'t dissolve the lunchbox walls."', quadrant: 'thinks' },
-                { id: 'q4', text: 'Feels embarrassed when lunch leaks sulfuric gas in the lockers.', quadrant: 'feels' }
+                { id: 'q1', text: '"I want to show off my vintage novels, but my cat swats them off the shelf."', quadrant: 'says' },
+                { id: 'q2', text: 'Tapes cardboard barriers and water cups to empty shelf edges as blockers.', quadrant: 'does' },
+                { id: 'q3', text: '"My cat scratches the sofa because she has no high perch to watch the room."', quadrant: 'thinks' },
+                { id: 'q4', text: 'Feels guilty for constantly shooing the cat away from bookshelves.', quadrant: 'feels' }
             ]
         },
         define: {
             blocks: [
-                { type: 'user', text: 'Extraterrestrial Kids' },
-                { type: 'need', text: 'multi-temperature containment cells' },
-                { type: 'insight', text: 'some alien meals are alive and try to escape' },
+                { type: 'user', text: 'Cat-Owning Bookworms' },
+                { type: 'need', text: 'dual-purpose integrated feline-human shelving' },
+                { type: 'insight', text: 'cats need elevated escape paths to feel secure in active rooms' },
                 // Decoys
-                { type: 'user', text: 'Space Librarians' },
-                { type: 'need', text: 'flat, dry compartments for papers' },
-                { type: 'insight', text: 'they cannot survive outside airlocks' }
+                { type: 'user', text: 'Kitchen Pastry Chefs' },
+                { type: 'need', text: 'stainless steel flour bins and dough hooks' },
+                { type: 'insight', text: 'pets must be strictly kept out of food rooms' }
             ],
             correct: {
-                user: 'Extraterrestrial Kids',
-                need: 'multi-temperature containment cells',
-                insight: 'some alien meals are alive and try to escape'
+                user: 'Cat-Owning Bookworms',
+                need: 'dual-purpose integrated feline-human shelving',
+                insight: 'cats need elevated escape paths to feel secure in active rooms'
             }
         },
         ideate: {
             ideas: [
-                { text: 'Magnetic thermal forcefield dividers', valid: true },
-                { text: 'Self-locking cage for escape-prone snacks', valid: true },
-                { text: 'Active carbon sulfur exhaust filter', valid: true },
-                { text: 'Anti-gravity hover stability pad', valid: true },
-                { text: 'Standard single-compartment plastic box', valid: false },
-                { text: 'Paper sandwich bag that tears instantly', valid: false },
-                { text: 'Scent boosters that magnify sulfur gas', valid: false },
-                { text: 'Edible container that tastes like rock', valid: false }
+                { text: 'Book storage segments with carpeted side stairs', valid: true },
+                { text: 'Fleece-lined circular cat bridge connector pod', valid: true },
+                { text: 'Acrylic window dome bubble for lookouts', valid: true },
+                { text: 'Sisal-wrapped scratch post structural column', valid: true },
+                { text: 'Delicate open glass cabinets for crystal tea cups', valid: false },
+                { text: 'Shallow shelves covered in tiny marble stones', valid: false },
+                { text: 'Strong peppermint spray coating on books', valid: false },
+                { text: 'Exposed, dangling power wires as toy accents', valid: false }
             ]
         },
         prototype: {
             parts: [
-                { name: 'Magma heater cell', icon: '🔥' },
-                { name: 'Cryo-slime cooler', icon: '❄️' },
-                { name: 'Force Divider', icon: '⚡' },
-                { name: 'Snack Laser Cage', icon: '🕸️' },
-                { name: 'Scent Exhaust', icon: '💨' },
-                { name: 'Hover Suspension', icon: '🛸' }
+                { name: 'Carpeted Cat Steps', icon: '🪜' },
+                { name: 'Fleece Hammock Pod', icon: '🐱' },
+                { name: 'Acrylic Viewing Dome', icon: '🔮' },
+                { name: 'Sisal Scratch Column', icon: '🪵' },
+                { name: 'Fresh Cat-Grass Pot', icon: '🌱' },
+                { name: 'Book Locking Bars', icon: '🔒' }
             ]
         },
         test: {
             personas: [
-                { name: 'Zog', desc: 'Magma Devourer', avatar: '👾', rating: 9, speech: 'My magma stayed boiling hot! slimy snacks stayed freezing cold! 9/10' },
-                { name: 'Xyla', desc: 'Shape-Shifter', avatar: '👽', rating: 9.5, speech: 'The snack cage successfully kept my hyper-slugs from eating my apples. 9.5/10' },
-                { name: 'Gloop', desc: 'Acidic Toddler', avatar: '🟢', rating: 8, speech: 'I accidentally dissolved the corner, but the hover pad was fun to spin! 8/10' },
-                { name: 'Principal Nebulon', desc: 'School Admin', avatar: '🛸', rating: 9.5, speech: 'No locker sulfur gas leaks today. The exhaust filter is standard code now. 9.5/10' }
+                { name: 'Mia & Whiskers', desc: 'Co-living Couple', avatar: '👩‍⚕️', rating: 9.5, speech: 'Whiskers instantly claimed the fleece pod bridge! My books stay completely undisturbed. 9.5/10' },
+                { name: 'Librarian Leo', desc: 'Rare Book Collector', avatar: '👨‍🏫', rating: 9, speech: 'The safety locking bars keep my heavy volumes fully secure from curious paws. 9/10' },
+                { name: 'Interior Ivy', desc: 'Atelier Visual Stylist', avatar: '👩‍🎨', rating: 9, speech: 'Clean Scandinavian lines. It blends beautifully without looking like an ugly cat tree. 9/10' },
+                { name: 'Dr. Valerie', desc: 'Feline Behaviorist', avatar: '👩‍⚕️', rating: 9.5, speech: 'The high climbing perimeter provides excellent vertical territory, reducing cat anxiety. 9.5/10' }
             ]
         }
     }
@@ -356,7 +351,6 @@ class AppController {
             activeChallengeTitle: document.getElementById('active-challenge-title'),
             progressBar: document.getElementById('lab-progress-bar'),
             
-            // Phase tabs
             tabs: [
                 document.getElementById('tab-phase-1'),
                 document.getElementById('tab-phase-2'),
@@ -365,7 +359,6 @@ class AppController {
                 document.getElementById('tab-phase-5')
             ],
             
-            // Phase contents
             contents: [
                 document.getElementById('content-phase-1'),
                 document.getElementById('content-phase-2'),
@@ -375,7 +368,6 @@ class AppController {
                 document.getElementById('content-success')
             ],
             
-            // Phase next buttons
             nextButtons: {
                 1: document.getElementById('empathize-next-btn'),
                 2: document.getElementById('define-next-btn'),
@@ -384,30 +376,24 @@ class AppController {
                 5: document.getElementById('test-next-btn')
             },
             
-            // Empathize elements
             quotesPile: document.getElementById('empathy-quotes-pile'),
             quadrants: document.querySelectorAll('.empathy-quadrant'),
             
-            // Define elements
             povBlocksPile: document.getElementById('pov-blocks-pile'),
             povSlots: document.querySelectorAll('.pov-slot'),
             
-            // Ideation elements
             sparkBtn: document.getElementById('spark-idea-btn'),
             ideationBoard: document.getElementById('ideation-sticky-board'),
             ideateCount: document.getElementById('ideate-count'),
             
-            // Prototype elements
             partsList: document.getElementById('proto-parts-list'),
             protoCanvas: document.getElementById('proto-canvas'),
             
-            // Test elements
             personasGrid: document.getElementById('test-personas-grid'),
             gaugeFill: document.getElementById('gauge-fill'),
             gaugeLabel: document.getElementById('gauge-label'),
             feedbackFeed: document.getElementById('feedback-feed-log'),
             
-            // Success Elements
             successQuest: document.getElementById('success-quest-name'),
             successSat: document.getElementById('success-satisfaction-val'),
             restartBtn: document.getElementById('restart-lab-btn')
@@ -417,7 +403,6 @@ class AppController {
     }
 
     init() {
-        // Challenge selection triggers
         document.querySelectorAll('.challenge-card').forEach(card => {
             card.addEventListener('click', () => {
                 const key = card.getAttribute('data-challenge');
@@ -425,7 +410,6 @@ class AppController {
             });
         });
         
-        // Navigation Tab triggers
         this.dom.tabs.forEach((tab, index) => {
             tab.addEventListener('click', () => {
                 if (!tab.classList.contains('disabled')) {
@@ -434,7 +418,6 @@ class AppController {
             });
         });
         
-        // Reset and next buttons binding
         document.querySelectorAll('.reset-phase-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const phase = parseInt(btn.getAttribute('data-phase'));
@@ -448,19 +431,11 @@ class AppController {
         this.dom.nextButtons[4].addEventListener('click', () => this.switchPhase(5));
         this.dom.nextButtons[5].addEventListener('click', () => this.completeChallenge());
         
-        // Phase 3 Spark button
         this.dom.sparkBtn.addEventListener('click', () => this.sparkIdea());
-        
-        // Success screen restart
         this.dom.restartBtn.addEventListener('click', () => this.restartSandbox());
         
-        // Empathy Drag-and-Drop Event Bindings
         this.setupEmpathizeDnD();
-        
-        // Define Drag-and-Drop Event Bindings
         this.setupDefineDnD();
-        
-        // Scroll fade elements trigger
         this.setupScrollFade();
     }
 
@@ -468,15 +443,11 @@ class AppController {
         this.activeChallengeKey = key;
         this.currentChallenge = challengesData[key];
         
-        // Update header
         this.dom.activeChallengeTitle.textContent = this.currentChallenge.title;
-        
-        // Toggle screens
         this.dom.challengeScreen.classList.remove('active');
         this.dom.challengeScreen.classList.add('hidden');
         this.dom.labStage.classList.remove('hidden');
         
-        // Reset phases
         for (let i = 1; i <= 5; i++) {
             this.resetPhase(i);
             if (i > 1) {
@@ -485,18 +456,15 @@ class AppController {
             }
         }
         
-        // Switch to phase 1
         this.switchPhase(1);
     }
 
     switchPhase(phaseNum) {
         this.currentPhase = phaseNum;
         
-        // Update progress bar
         const progressPercentage = ((phaseNum - 1) / 5) * 100;
         this.dom.progressBar.style.width = `${progressPercentage}%`;
         
-        // Update tab styling
         this.dom.tabs.forEach((tab, index) => {
             tab.classList.remove('active');
             if (index === phaseNum - 1) {
@@ -504,7 +472,6 @@ class AppController {
             }
         });
         
-        // Switch page display
         this.dom.contents.forEach((content, index) => {
             content.classList.add('hidden');
             if (index === phaseNum - 1) {
@@ -512,7 +479,6 @@ class AppController {
             }
         });
         
-        // Initialize phase components specifically
         this.loadPhaseComponent(phaseNum);
     }
 
@@ -540,7 +506,6 @@ class AppController {
     // PHASE 1: EMPATHIZE WIDGET LOGIC
     // ==========================================================================
     loadEmpathizeData() {
-        // Clear pile and quadrants
         this.dom.quotesPile.innerHTML = '';
         this.dom.quadrants.forEach(quad => {
             const content = quad.querySelector('.quadrant-content');
@@ -550,7 +515,6 @@ class AppController {
         this.dom.nextButtons[1].classList.add('disabled');
         
         const quotes = [...this.currentChallenge.empathize.quotes];
-        // Shuffle quotes
         quotes.sort(() => Math.random() - 0.5);
         
         quotes.forEach(quote => {
@@ -561,11 +525,9 @@ class AppController {
             card.setAttribute('data-target', quote.quadrant);
             card.textContent = quote.text;
             
-            // Generate minor random rotation for realistic paper post-it aesthetic
             const rotation = (Math.random() * 6 - 3).toFixed(1);
             card.style.transform = `rotate(${rotation}deg)`;
             
-            // Dragstart binding
             card.addEventListener('dragstart', (e) => {
                 e.dataTransfer.setData('text/plain', card.id);
                 card.style.opacity = '0.5';
@@ -575,14 +537,13 @@ class AppController {
                 card.style.opacity = '1';
             });
             
-            // Support click-to-select mobile friendly fallback
             card.addEventListener('click', (e) => {
                 e.stopPropagation();
                 if (this.empathizeSelectedCard) {
                     this.empathizeSelectedCard.style.outline = 'none';
                 }
                 this.empathizeSelectedCard = card;
-                card.style.outline = '3px solid var(--color-secondary)';
+                card.style.outline = '3px solid var(--color-primary)';
             });
             
             this.dom.quotesPile.appendChild(card);
@@ -613,7 +574,6 @@ class AppController {
                 }
             });
             
-            // Mobile Click-to-place fallback trigger
             quadrant.addEventListener('click', () => {
                 if (this.empathizeSelectedCard) {
                     const card = this.empathizeSelectedCard;
@@ -624,13 +584,11 @@ class AppController {
             });
         });
         
-        // Double click/click on pile to return card back to pile
         this.dom.quotesPile.addEventListener('click', () => {
             if (this.empathizeSelectedCard) {
                 const card = this.empathizeSelectedCard;
                 card.style.outline = 'none';
                 this.empathizeSelectedCard = null;
-                // Return to pile
                 card.style.transform = `rotate(${(Math.random() * 6 - 3).toFixed(1)}deg)`;
                 this.dom.quotesPile.appendChild(card);
                 delete this.empathizeProgress[card.id];
@@ -641,14 +599,9 @@ class AppController {
 
     placeEmpathyQuote(card, contentArea, targetQuad) {
         const correctQuad = card.getAttribute('data-target');
-        
-        // Remove card from rotation so it packs flat in the quadrant
         card.style.transform = 'none';
         contentArea.appendChild(card);
-        
-        // Record progress
         this.empathizeProgress[card.id] = (targetQuad === correctQuad);
-        
         this.validateEmpathizeCompletion();
     }
 
@@ -657,20 +610,17 @@ class AppController {
         const placedCount = Object.keys(this.empathizeProgress).length;
         
         if (placedCount === quotesCount) {
-            // Check if all are correct
             const allCorrect = Object.values(this.empathizeProgress).every(val => val === true);
             if (allCorrect) {
                 this.dom.nextButtons[1].classList.remove('disabled');
                 this.dom.tabs[0].classList.add('completed');
             } else {
-                // Light feedback warning
                 this.dom.nextButtons[1].classList.add('disabled');
             }
         } else {
             this.dom.nextButtons[1].classList.add('disabled');
         }
     }
-
 
     // ==========================================================================
     // PHASE 2: DEFINE WIDGET LOGIC
@@ -750,11 +700,9 @@ class AppController {
                     this.defineSelectedBlock = null;
                     this.placeDefineBlock(block, slot, slotType);
                 } else if (slot.classList.contains('filled')) {
-                    // Return block back to pile
                     const blockText = slot.getAttribute('data-block-text');
                     const blockType = slot.getAttribute('data-slot');
                     
-                    // Recreate block in pile
                     const blockIndex = Math.floor(Math.random() * 1000);
                     const block = document.createElement('div');
                     block.classList.add('pov-block');
@@ -764,7 +712,6 @@ class AppController {
                     block.setAttribute('data-text', blockText);
                     block.textContent = blockText;
                     
-                    // Bind events
                     block.addEventListener('dragstart', (e) => {
                         e.dataTransfer.setData('text/plain', block.id);
                     });
@@ -786,7 +733,6 @@ class AppController {
             });
         });
         
-        // Click container to cancel selection
         this.dom.povBlocksPile.addEventListener('click', () => {
             if (this.defineSelectedBlock) {
                 this.defineSelectedBlock.style.outline = 'none';
@@ -800,25 +746,20 @@ class AppController {
         const blockText = block.getAttribute('data-text');
         
         if (blockType !== slotType) {
-            // Shake slot for feedback
             slot.style.borderColor = 'var(--color-accent)';
             setTimeout(() => {
-                slot.style.borderColor = 'rgba(255,255,255,0.15)';
+                slot.style.borderColor = 'rgba(255,255,255,0.12)';
             }, 500);
             return;
         }
         
-        // Clear block from pile
         block.parentNode.removeChild(block);
         
-        // Fill slot
         slot.textContent = blockText;
         slot.classList.add('filled');
         slot.setAttribute('data-block-text', blockText);
         
-        // Record progress
         this.defineSlotsFilled[slotType] = blockText;
-        
         this.validateDefineCompletion();
     }
 
@@ -833,7 +774,6 @@ class AppController {
             this.dom.nextButtons[2].classList.add('disabled');
         }
     }
-
 
     // ==========================================================================
     // PHASE 3: IDEATE WIDGET LOGIC
@@ -858,29 +798,26 @@ class AppController {
         
         this.dom.ideationBoard.classList.add('has-ideas');
         
-        // Take a random idea from pile
         const idx = Math.floor(Math.random() * this.ideateStickyNotes.length);
         const idea = this.ideateStickyNotes.splice(idx, 1)[0];
+        if (!idea || !idea.text) return;
         
-        // Create sticky note element
         const note = document.createElement('div');
         note.classList.add('sticky-note');
         
-        // Random pastel color ranges
-        const postItColors = ['#ff7675', '#74b9ff', '#ffeaa7', '#a29bfe', '#fd79a8', '#fab1a0'];
+        // Cozy mood board pastel colors
+        const postItColors = ['#f4f1de', '#e07a5f', '#81b29a', '#f2cc8f', '#e8dbb0', '#e8c2b0'];
         const randomColor = postItColors[Math.floor(Math.random() * postItColors.length)];
         note.style.background = randomColor;
         
-        // Random tilt angle
         const rotation = (Math.random() * 8 - 4).toFixed(1);
         note.style.setProperty('--rot', `${rotation}deg`);
         
         note.innerHTML = `
             <div class="sticky-note-text">${idea.text}</div>
-            <div class="sticky-note-pin">${idea.valid ? 'Spark' : 'Wacky'}</div>
+            <div class="sticky-note-pin">${idea.valid ? 'Brief Match' : 'Creative Outlier'}</div>
         `;
         
-        // Selection binding
         note.addEventListener('click', () => {
             if (note.classList.contains('selected')) {
                 note.classList.remove('selected');
@@ -890,10 +827,9 @@ class AppController {
                     note.classList.add('selected');
                     this.ideateSelectedCount++;
                 } else {
-                    // Maximum 3 selected alert flash
                     this.dom.ideateCount.style.color = 'var(--color-accent)';
                     setTimeout(() => {
-                        this.dom.ideateCount.style.color = 'var(--color-secondary)';
+                        this.dom.ideateCount.style.color = 'var(--color-primary)';
                     }, 400);
                 }
             }
@@ -919,7 +855,6 @@ class AppController {
         }
     }
 
-
     // ==========================================================================
     // PHASE 4: PROTOTYPE WIDGET LOGIC
     // ==========================================================================
@@ -942,7 +877,6 @@ class AppController {
                 <span class="proto-part-name">${part.name}</span>
             `;
             
-            // Click to spawn on blueprint canvas
             el.addEventListener('click', () => {
                 this.spawnBlueprintPart(part.name, part.icon);
             });
@@ -952,7 +886,6 @@ class AppController {
     }
 
     spawnBlueprintPart(name, icon) {
-        // Clear placeholder text if first element
         const placeholder = this.dom.protoCanvas.querySelector('.canvas-placeholder-text');
         if (placeholder) {
             this.dom.protoCanvas.removeChild(placeholder);
@@ -971,7 +904,6 @@ class AppController {
             this.dom.protoCanvas.removeChild(el);
             this.prototypePlacedCount--;
             
-            // Restore placeholder if empty
             if (this.prototypePlacedCount === 0) {
                 this.dom.protoCanvas.innerHTML = '<div class="canvas-placeholder-text">Blueprint Canvas<br><small>Click components on left to assemble</small></div>';
             }
@@ -993,13 +925,12 @@ class AppController {
         }
     }
 
-
     // ==========================================================================
     // PHASE 5: TEST WIDGET LOGIC
     // ==========================================================================
     loadTestData() {
         this.dom.personasGrid.innerHTML = '';
-        this.dom.feedbackFeed.innerHTML = '<div class="feed-placeholder">Waiting for feedback... Click the testers above to launch.</div>';
+        this.dom.feedbackFeed.innerHTML = '<div class="feed-placeholder">Waiting for feedback... Click the client testers above to launch.</div>';
         this.testedCount = 0;
         this.totalScore = 0;
         this.testedPersonas = {};
@@ -1021,7 +952,7 @@ class AppController {
                         <p>${p.desc}</p>
                     </div>
                 </div>
-                <div class="tester-status-tag" id="status-tag-${idx}">Not Tested</div>
+                <div class="tester-status-tag" id="status-tag-${idx}">Not Surveyed</div>
                 <div class="tester-speech" id="speech-${idx}">${p.speech}</div>
             `;
             
@@ -1040,27 +971,22 @@ class AppController {
         this.testedCount++;
         this.totalScore += persona.rating;
         
-        // Update Card Look
         card.classList.add('tested');
         const statusTag = document.getElementById(`status-tag-${index}`);
         statusTag.textContent = `Reviewed (${persona.rating}/10)`;
         
-        // Remove feed placeholder
         const placeholder = this.dom.feedbackFeed.querySelector('.feed-placeholder');
         if (placeholder) {
             this.dom.feedbackFeed.innerHTML = '';
         }
         
-        // Append to feedback feed log
         const feedEntry = document.createElement('div');
         feedEntry.classList.add('feed-entry');
         feedEntry.innerHTML = `<strong>${persona.name}:</strong> "${persona.speech}"`;
         this.dom.feedbackFeed.appendChild(feedEntry);
         
-        // Scroll feed to bottom
         this.dom.feedbackFeed.scrollTop = this.dom.feedbackFeed.scrollHeight;
         
-        // Update gauge satisfaction
         const maxPossibleScore = this.testedCount * 10;
         const satisfactionPercent = Math.round((this.totalScore / maxPossibleScore) * 100);
         this.dom.gaugeFill.style.height = `${satisfactionPercent}%`;
@@ -1077,20 +1003,14 @@ class AppController {
         }
     }
 
-
     // ==========================================================================
     // SUCCESS & SANDBOX RESET LOGIC
     // ==========================================================================
     completeChallenge() {
         this.currentPhase = 6;
-        
-        // Hide lab stage header & panels
         this.dom.contents.forEach(content => content.classList.add('hidden'));
-        
-        // Show success screen
         this.dom.contents[5].classList.remove('hidden');
         
-        // Load details
         const finalSatisfaction = this.dom.gaugeLabel.textContent;
         this.dom.successQuest.textContent = this.currentChallenge.title;
         this.dom.successSat.textContent = finalSatisfaction;
@@ -1099,12 +1019,10 @@ class AppController {
     }
 
     restartSandbox() {
-        // Go back to challenge selection screen
         this.dom.labStage.classList.add('hidden');
         this.dom.challengeScreen.classList.remove('hidden');
         this.dom.challengeScreen.classList.add('active');
         
-        // Reset all tabs
         this.dom.tabs.forEach(tab => {
             tab.classList.add('disabled');
             tab.classList.remove('completed', 'active');
@@ -1121,9 +1039,6 @@ class AppController {
         }
     }
 
-    // ==========================================================================
-    // DECORATIVE SCROLL ENTRY UTILITIES
-    // ==========================================================================
     setupScrollFade() {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1141,7 +1056,6 @@ class AppController {
     }
 }
 
-// Initialize components on load
 document.addEventListener('DOMContentLoaded', () => {
     new ParticleEngine('particles-canvas');
     new AppController();
