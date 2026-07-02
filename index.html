@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Thinking Lab | An Interactive Playgrounds</title>
+    <!-- Google Fonts for Sleek Modern Tech Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fluid background gradient and particle canvas -->
+    <div class="fluid-bg"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <header class="app-header">
+        <div class="logo">
+            <span class="logo-spark">✨</span>
+            <span class="logo-text">DesignThinking<span class="highlight">Lab</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#lab-section" class="nav-link active">Sandbox</a>
+            <a href="#theory-section" class="nav-link">Phases Guide</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="badge">🚀 Interactive Experience</span>
+                <h1>Master the Art of <span class="gradient-text animate-gradient">Design Thinking</span></h1>
+                <p class="hero-subtitle">
+                    A hands-on, fluid playground where you solve real-world design challenges by empathizing, defining, ideating, prototyping, and testing!
+                </p>
+                <div class="hero-actions">
+                    <a href="#lab-section" class="btn btn-primary">Enter the Laboratory</a>
+                    <a href="#theory-section" class="btn btn-secondary">Learn the Phases</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Floating decorative components -->
+                <div class="floating-shape shape-1">💡</div>
+                <div class="floating-shape shape-2">❤️</div>
+                <div class="floating-shape shape-3">⚙️</div>
+                <div class="floating-shape shape-4">🧪</div>
+                <div class="floating-shape shape-5">🔍</div>
+                <div class="hero-card-stack">
+                    <div class="hero-stack-card card-3">
+                        <span class="card-icon">🧪</span>
+                        <h3>Test</h3>
+                        <p>Gather feedback & iterate.</p>
+                    </div>
+                    <div class="hero-stack-card card-2">
+                        <span class="card-icon">⚙️</span>
+                        <h3>Prototype</h3>
+                        <p>Build low-fidelity drafts.</p>
+                    </div>
+                    <div class="hero-stack-card card-1">
+                        <span class="card-icon">💡</span>
+                        <h3>Ideate</h3>
+                        <p>Generate wild concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Interactive Lab/Sandbox Section -->
+        <section id="lab-section" class="lab-section">
+            <div class="section-header">
+                <h2>The Innovation <span class="gradient-text">Sandbox</span></h2>
+                <p>Choose a challenge and step through the design process in real time!</p>
+            </div>
+
+            <!-- Gamified Sandbox Container -->
+            <div class="sandbox-container glass">
+                <!-- Step 0: Challenge Selector -->
+                <div id="challenge-screen" class="sandbox-screen active">
+                    <div class="challenge-picker-box">
+                        <h3>Select Your Design Challenge</h3>
+                        <p>Pick a quest to start your journey through the Design Thinking phases:</p>
+                        <div class="challenge-grid">
+                            <button class="challenge-card" data-challenge="cat-spaceship">
+                                <span class="challenge-emoji">🐱🚀</span>
+                                <h4>Spaceship Cockpit for Cats</h4>
+                                <p>How might we design a controls console for feline astronauts so they can safely fly to Mars?</p>
+                            </button>
+                            <button class="challenge-card" data-challenge="lazy-toothbrush">
+                                <span class="challenge-emoji">🪥😴</span>
+                                <h4>Toothbrush for Sleepy Teens</h4>
+                                <p>How might we make morning dental hygiene fun and effortless for teenagers who hate waking up?</p>
+                            </button>
+                            <button class="challenge-card" data-challenge="alien-lunchbox">
+                                <span class="challenge-emoji">🍱👾</span>
+                                <h4>School Lunchbox for Alien Kids</h4>
+                                <p>How might we design a container to store slimy, multi-temperature meals for picky extraterrestrial children?</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Lab Stage (Active during the steps) -->
+                <div id="lab-stage" class="lab-stage hidden">
+                    <!-- Dashboard Header: Progress tracker & Tabs -->
+                    <div class="lab-stage-header">
+                        <div class="active-challenge-indicator">
+                            <span class="lbl">Current Quest:</span>
+                            <span id="active-challenge-title" class="val">Spaceship Cockpit for Cats</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="lab-progress-bar"></div>
+                        </div>
+                        <div class="phase-tabs">
+                            <div class="phase-tab" data-phase="1" id="tab-phase-1">
+                                <span class="tab-number">1</span>
+                                <span class="tab-label">Empathize</span>
+                            </div>
+                            <div class="phase-tab disabled" data-phase="2" id="tab-phase-2">
+                                <span class="tab-number">2</span>
+                                <span class="tab-label">Define</span>
+                            </div>
+                            <div class="phase-tab disabled" data-phase="3" id="tab-phase-3">
+                                <span class="tab-number">3</span>
+                                <span class="tab-label">Ideate</span>
+                            </div>
+                            <div class="phase-tab disabled" data-phase="4" id="tab-phase-4">
+                                <span class="tab-number">4</span>
+                                <span class="tab-label">Prototype</span>
+                            </div>
+                            <div class="phase-tab disabled" data-phase="5" id="tab-phase-5">
+                                <span class="tab-number">5</span>
+                                <span class="tab-label">Test</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stage Content Area -->
+                    <div class="stage-content-wrapper">
+                        <!-- Phase 1 Content: Empathize -->
+                        <div class="phase-content hidden" id="content-phase-1">
+                            <div class="phase-intro">
+                                <h3>Phase 1: Empathize ❤️</h3>
+                                <p>Empathy is the foundation of Design Thinking. We must understand our users' experiences, desires, and frustrations. Sort these quotes from interviews into the Empathy Map quadrants!</p>
+                            </div>
+                            <div class="empathy-playground">
+                                <div class="quotes-pile" id="empathy-quotes-pile">
+                                    <!-- Dynamic quotes go here -->
+                                </div>
+                                <div class="empathy-map-grid">
+                                    <div class="empathy-quadrant" data-quadrant="says">
+                                        <div class="quadrant-header">💬 Says</div>
+                                        <div class="quadrant-content" id="quad-says"></div>
+                                    </div>
+                                    <div class="empathy-quadrant" data-quadrant="thinks">
+                                        <div class="quadrant-header">💭 Thinks</div>
+                                        <div class="quadrant-content" id="quad-thinks"></div>
+                                    </div>
+                                    <div class="empathy-quadrant" data-quadrant="does">
+                                        <div class="quadrant-header">🏃 Does</div>
+                                        <div class="quadrant-content" id="quad-does"></div>
+                                    </div>
+                                    <div class="empathy-quadrant" data-quadrant="feels">
+                                        <div class="quadrant-header">❤️ Feels</div>
+                                        <div class="quadrant-content" id="quad-feels"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phase-action-bar">
+                                <button class="btn btn-secondary reset-phase-btn" data-phase="1">Reset Map</button>
+                                <button class="btn btn-primary next-phase-btn disabled" id="empathize-next-btn">Lock in Insights</button>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 Content: Define -->
+                        <div class="phase-content hidden" id="content-phase-2">
+                            <div class="phase-intro">
+                                <h3>Phase 2: Define 🔍</h3>
+                                <p>Frame the problem by focusing on your user's core need and insight. Complete the **Point of View (POV)** statement by matching the blocks into their designated zones!</p>
+                            </div>
+                            <div class="define-playground">
+                                <div class="pov-assembly-board">
+                                    <div class="pov-slot-group">
+                                        <label>Our User</label>
+                                        <div class="pov-slot" data-slot="user" id="slot-user">Drop User Block Here</div>
+                                    </div>
+                                    <div class="pov-connector">needs a way to</div>
+                                    <div class="pov-slot-group">
+                                        <label>User's Need</label>
+                                        <div class="pov-slot" data-slot="need" id="slot-need">Drop Need Block Here</div>
+                                    </div>
+                                    <div class="pov-connector">because</div>
+                                    <div class="pov-slot-group">
+                                        <label>Surprising Insight</label>
+                                        <div class="pov-slot" data-slot="insight" id="slot-insight">Drop Insight Block Here</div>
+                                    </div>
+                                </div>
+                                <div class="pov-blocks-container" id="pov-blocks-pile">
+                                    <!-- Dynamic drag blocks go here -->
+                                </div>
+                            </div>
+                            <div class="phase-action-bar">
+                                <button class="btn btn-secondary reset-phase-btn" data-phase="2">Reset Blocks</button>
+                                <button class="btn btn-primary next-phase-btn disabled" id="define-next-btn">Define Problem Statement</button>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 Content: Ideate -->
+                        <div class="phase-content hidden" id="content-phase-3">
+                            <div class="phase-intro">
+                                <h3>Phase 3: Ideate 💡</h3>
+                                <p>Brainstorming is about volume and wild ideas. Click the **Idea Generator** to spark fresh designs, and click on **3 ideas** you want to take forward into prototyping!</p>
+                            </div>
+                            <div class="ideate-playground">
+                                <div class="ideate-controls">
+                                    <button class="btn btn-accent pulse" id="spark-idea-btn">✨ Generate New Idea</button>
+                                    <div class="selection-counter">Selected: <span id="ideate-count">0</span> / 3</div>
+                                </div>
+                                <div class="ideation-board" id="ideation-sticky-board">
+                                    <!-- Sticky notes populate dynamically -->
+                                </div>
+                            </div>
+                            <div class="phase-action-bar">
+                                <button class="btn btn-secondary reset-phase-btn" data-phase="3">Clear Board</button>
+                                <button class="btn btn-primary next-phase-btn disabled" id="ideate-next-btn">Prepare Prototypes</button>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 Content: Prototype -->
+                        <div class="phase-content hidden" id="content-phase-4">
+                            <div class="phase-intro">
+                                <h3>Phase 4: Prototype ⚙️</h3>
+                                <p>Bring your ideas to life quickly using a blueprint sandbox! Drag or click design components onto the blueprint template on the right to build your solution.</p>
+                            </div>
+                            <div class="prototype-playground">
+                                <div class="prototype-sidebar">
+                                    <h4>Available Parts</h4>
+                                    <div class="proto-components-list" id="proto-parts-list">
+                                        <!-- Prototype building components loaded here -->
+                                    </div>
+                                </div>
+                                <div class="prototype-canvas-area">
+                                    <div class="canvas-grid-bg" id="proto-canvas">
+                                        <!-- Dropped items list -->
+                                        <div class="canvas-placeholder-text">Blueprint Canvas<br><small>Drag parts here to build</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phase-action-bar">
+                                <button class="btn btn-secondary reset-phase-btn" data-phase="4">Clear Canvas</button>
+                                <button class="btn btn-primary next-phase-btn disabled" id="prototype-next-btn">Deploy Prototype</button>
+                            </div>
+                        </div>
+
+                        <!-- Phase 5 Content: Test -->
+                        <div class="phase-content hidden" id="content-phase-5">
+                            <div class="phase-intro">
+                                <h3>Phase 5: Test 🧪</h3>
+                                <p>Share your prototype with real users! Click on each participant to run a trial, read their feedback, and calculate your design's overall satisfaction score.</p>
+                            </div>
+                            <div class="test-playground">
+                                <div class="testing-grid" id="test-personas-grid">
+                                    <!-- Personas loaded here -->
+                                </div>
+                                <div class="test-results-panel glass">
+                                    <div class="satisfaction-meter-box">
+                                        <h4>Overall Satisfaction</h4>
+                                        <div class="gauge-outer">
+                                            <div class="gauge-inner" id="gauge-fill"></div>
+                                            <div class="gauge-label" id="gauge-label">0%</div>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-feed" id="feedback-feed-log">
+                                        <div class="feed-placeholder">Waiting for feedback... Click the testers above to launch.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phase-action-bar">
+                                <button class="btn btn-secondary reset-phase-btn" data-phase="5">Reset Trials</button>
+                                <button class="btn btn-primary next-phase-btn disabled" id="test-next-btn">Finish Design Cycle</button>
+                            </div>
+                        </div>
+
+                        <!-- Success Screen -->
+                        <div class="phase-content hidden" id="content-success">
+                            <div class="success-screen-inner">
+                                <div class="trophy-badge">🏆</div>
+                                <h2>Innovation Success!</h2>
+                                <p>You completed all five steps of the Design Thinking process. Let's see how you did:</p>
+                                <div class="success-stats">
+                                    <div class="stat-card">
+                                        <span class="stat-lbl">Quest Completed</span>
+                                        <span class="stat-val" id="success-quest-name">-</span>
+                                    </div>
+                                    <div class="stat-card">
+                                        <span class="stat-lbl">Testing Satisfaction</span>
+                                        <span class="stat-val" id="success-satisfaction-val">-</span>
+                                    </div>
+                                </div>
+                                <div class="success-reflection">
+                                    <h4>What did we learn?</h4>
+                                    <p id="success-insight-text">By empathizing with the target user, defining their actual issue, ideating multiple directions, creating low-fidelity mockups, and asking for direct feedback, you mitigated the risk of building something nobody wants.</p>
+                                </div>
+                                <button class="btn btn-primary btn-large" id="restart-lab-btn">Design Another Project</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Guide Section -->
+        <section id="theory-section" class="theory-section">
+            <div class="section-header">
+                <h2>Inside the <span class="gradient-text">Design Thinking Mindset</span></h2>
+                <p>Learn why each phase is critical to unlocking creative innovation.</p>
+            </div>
+            <div class="theory-cards-grid">
+                <div class="theory-card scroll-fade">
+                    <div class="theory-icon icon-empathize">❤️</div>
+                    <h3>1. Empathize</h3>
+                    <p class="theory-definition">Research your users' needs.</p>
+                    <p class="theory-desc">Gain an empathetic understanding of the problem you are trying to solve. Talk to users, observe their behavior, and put yourself in their shoes to uncover latent needs they might not be expressing.</p>
+                    <ul class="theory-tools">
+                        <li>User Interviews</li>
+                        <li>Shadowing / Observations</li>
+                        <li>Empathy Maps</li>
+                    </ul>
+                </div>
+                <div class="theory-card scroll-fade">
+                    <div class="theory-icon icon-define">🔍</div>
+                    <h3>2. Define</h3>
+                    <p class="theory-definition">State your users' needs and problems.</p>
+                    <p class="theory-desc">Synthesize your observations to frame a clear, user-centric problem statement. Avoid stating the problem as a business objective. Instead, build a concise Point of View (POV) statement.</p>
+                    <ul class="theory-tools">
+                        <li>Problem Statements</li>
+                        <li>Point-of-View (POV)</li>
+                        <li>"How Might We" Questions</li>
+                    </ul>
+                </div>
+                <div class="theory-card scroll-fade">
+                    <div class="theory-icon icon-ideate">💡</div>
+                    <h3>3. Ideate</h3>
+                    <p class="theory-definition">Challenge assumptions and create ideas.</p>
+                    <p class="theory-desc">Brainstorm wild, creative solutions to your problem statement. The goal is quantity over quality. Defer judgment, build on others' ideas, and explore unexpected angles.</p>
+                    <ul class="theory-tools">
+                        <li>Brainstorming sessions</li>
+                        <li>Worst Possible Idea</li>
+                        <li>Crazy Eights</li>
+                    </ul>
+                </div>
+                <div class="theory-card scroll-fade">
+                    <div class="theory-icon icon-prototype">⚙️</div>
+                    <h3>4. Prototype</h3>
+                    <p class="theory-definition">Start to create solutions.</p>
+                    <p class="theory-desc">Build low-fidelity, inexpensive drafts of your ideas to investigate their potential. Prototypes can be paper models, wireframes, storyboard sketches, or simple roles-plays.</p>
+                    <ul class="theory-tools">
+                        <li>Paper Mockups</li>
+                        <li>Interactive Wireframes</li>
+                        <li>Storyboards</li>
+                    </ul>
+                </div>
+                <div class="theory-card scroll-fade">
+                    <div class="theory-icon icon-test">🧪</div>
+                    <h3>5. Test</h3>
+                    <p class="theory-definition">Try your solutions out.</p>
+                    <p class="theory-desc">Introduce your prototypes to real users to gather constructive feedback. Testing helps you refine your concepts, learn more about your users, and pivot if your assumptions were wrong.</p>
+                    <ul class="theory-tools">
+                        <li>User Testing</li>
+                        <li>Feedback Capture Matrix</li>
+                        <li>A/B Testing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 DesignThinkingLab. Designed with custom physics & fluid mechanics.</p>
+    </footer>
+
+    <!-- Custom App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
